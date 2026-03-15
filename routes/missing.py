@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Request
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from database import db
 import uuid
 from datetime import datetime
@@ -19,9 +19,9 @@ async def report_missing(
     description: str = Form(...),
     reported_by: str = Form(...),
     photo1: UploadFile = File(...),
-    photo2: UploadFile = File(...),
-    photo3: UploadFile = File(...),
-    photo4: UploadFile = File(...),
+    photo2: Optional[UploadFile] = File(default=None),
+    photo3: Optional[UploadFile] = File(default=None),
+    photo4: Optional[UploadFile] = File(default=None),
     photo5: Optional[UploadFile] = File(default=None),
     video: Optional[UploadFile] = File(default=None)
 ):
